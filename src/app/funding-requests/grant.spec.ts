@@ -247,4 +247,84 @@ describe('Grant rules', () => {
     });
 
   });
+
+  describe('Consortium grant rules', () => {
+
+    it('Given a consortium with fewer than 2 partners, When calculating the grant, Then returns 0', () => {
+      // Given
+      const fundingRequest = request({
+        type: 'CONSORTIUM',
+        partnerCount: 1,
+        requestedBudget: 100000
+      });
+
+      // When
+      const result = calculateGrant(fundingRequest);
+
+      // Then
+      expect(result).toBe(0);
+    });
+
+    it('Given a consortium with 2 partners, When calculating the grant, Then applies the 75% rate', () => {
+      // Given
+      const fundingRequest = request({
+        type: 'CONSORTIUM',
+        partnerCount: 2,
+        requestedBudget: 100000
+      });
+
+      // When
+      const result = calculateGrant(fundingRequest);
+
+      // Then
+      expect(result).toBe(75000);
+    });
+
+    it('Given a consortium exceeding the grant cap, When calculating the grant, Then returns 400000', () => {
+      // Given
+      const fundingRequest = request({
+        type: 'CONSORTIUM',
+        partnerCount: 3,
+        requestedBudget: 600000
+      });
+
+      // When
+      const result = calculateGrant(fundingRequest);
+
+      // Then
+      expect(result).toBe(400000);
+    });
+
+    it('Given a late consortium with a waiver, When calculating the grant, Then returns 0', () => {
+      // Given
+      const fundingRequest = request({
+        type: 'CONSORTIUM',
+        partnerCount: 2,
+        requestedBudget: 100000,
+        submissionDate: '2026-07-01',
+        waiver: true
+      });
+
+      // When
+      const result = calculateGrant(fundingRequest);
+
+      // Then
+      expect(result).toBe(0);
+    });
+
+    it('Given a consortium without partnerCount, When calculating the grant, Then returns 0', () => {
+      // Given
+      const fundingRequest = request({
+        type: 'CONSORTIUM',
+        requestedBudget: 100000
+      });
+
+      // When
+      const result = calculateGrant(fundingRequest);
+
+      // Then
+      expect(result).toBe(0);
+    });
+
+  });
 });

@@ -1,4 +1,4 @@
-export type RequestType = 'RESEARCH' | 'DEVELOPMENT' | 'INFRA';
+export type RequestType = 'RESEARCH' | 'DEVELOPMENT' | 'INFRA' | 'CONSORTIUM';
 export type InstitutionType = 'UNIVERSITY' | 'SME' | 'NON_PROFIT';
 
 export interface Institution {
@@ -16,4 +16,5 @@ export interface FundingRequest {
   submissionDate: string;   // ISO yyyy-MM-dd
   waiver: boolean;
   institution: Institution;
+  partnerCount?: number;
 }
