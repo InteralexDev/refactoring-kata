@@ -1,10 +1,11 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, DestroyRef, inject} from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { FundingRequestService } from './funding-request.service';
 import { FundingRequest } from './funding-request.model';
 import {calculateGrant} from "./grant-calculator";
+import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-funding-requests-page',
@@ -75,6 +76,7 @@ export class FundingRequestsPageComponent implements OnInit {
   error: string | null = null;
   selected: FundingRequest | null = null;
   form: FormGroup;
+  private readonly destroyRef = inject(DestroyRef);
 
   constructor(
     private service: FundingRequestService,
@@ -90,18 +92,18 @@ export class FundingRequestsPageComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.service.getInstitutions().subscribe(institutions => {
+    this.service.getInstitutions().pipe(takeUntilDestroyed(this.destroyRef)).subscribe(institutions => {
       this.institutions = institutions;
     });
 
-    this.route.queryParams.subscribe(params => {
+    this.route.queryParams.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
       if (params['institution']) {
         this.institutionId = +params['institution'];
         this.load();
       }
     });
 
-    this.service.requests$.subscribe(requests => {
+    this.service.requests$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(requests => {
       this.requests = requests;
     });
 
@@ -119,7 +121,7 @@ export class FundingRequestsPageComponent implements OnInit {
   load() {
     this.isLoading = true;
     this.error = null;
-    this.service.load(this.institutionId).subscribe({
+    this.service.load(this.institutionId).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: () => { this.isLoading = false; },
       error: (e: any) => { this.error = e.message; this.isLoading = false; }
     });
@@ -154,7 +156,7 @@ export class FundingRequestsPageComponent implements OnInit {
     }
     this.isSaving = true;
     const updated = { ...this.selected, ...this.form.value };
-    this.service.save(updated).subscribe(() => {
+    this.service.save(updated).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
       this.isSaving = false;
       this.selected = null;
       this.load();

@@ -10,4 +10,5 @@
 ## Decisions & AI
 - Extracted grant calculation into a pure function to separate business logic from UI, simplify unit testing without TestBed, and improve maintainability.
 - TDD (CONSORTIUM): Following the Red-Green-Refactor approach, I committed failing CONSORTIUM tests before implementation to demonstrate TDD, as highlighted in the job offer.
+- Subscription management: added takeUntilDestroyed() to automatically clean up subscriptions when the component is destroyed, preventing memory leaks.
 - AI: GitHub Copilot was used to assist with code refactoring and test generation; AI suggestions reviewed.
