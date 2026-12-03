@@ -23,7 +23,7 @@ import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
 
       <select [(ngModel)]="institutionId" (change)="onInstitutionChange()">
         <option [ngValue]="null">All institutions</option>
-        @for (i of institutions; track $index) {
+        @for (i of institutions; track i.id) {
           <option [ngValue]="i.id">{{ i.name }}</option>
         }
       </select>
@@ -34,7 +34,7 @@ import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
 
     <table>
       <tr><th>Title</th><th>Type</th><th>Institution</th><th>Budget</th><th>Grant</th></tr>
-      @for (r of filteredRequests; track $index) {
+      @for (r of filteredRequests; track r.id) {
         <tr (click)="select(r)" [class.selected]="selected?.id === r.id">
           <td>{{ r.title }}</td>
           <td>{{ r.type }}</td>
