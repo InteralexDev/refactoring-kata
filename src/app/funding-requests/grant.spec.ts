@@ -1,10 +1,7 @@
 // Starting point for your characterisation tests of the grant rules.
 // Organise them however you like; this file is only a seed.
 import {FundingRequest} from './funding-request.model';
-import {FundingRequestsPageComponent} from './funding-requests-page.component';
-import {TestBed} from '@angular/core/testing';
-import {ActivatedRoute} from '@angular/router';
-import {FundingRequestService} from './funding-request.service';
+import {calculateGrant} from './grant-calculator';
 
 function request(overrides: Partial<FundingRequest> = {}): FundingRequest {
   return {
@@ -22,22 +19,6 @@ function request(overrides: Partial<FundingRequest> = {}): FundingRequest {
 
 describe('Grant rules', () => {
 
-  //INIT
-  let component: FundingRequestsPageComponent;
-
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      providers: [
-        {provide: ActivatedRoute, useValue: {}},
-        {provide: FundingRequestService, useValue: {}}
-      ]
-    });
-
-    component = TestBed.createComponent(
-      FundingRequestsPageComponent
-    ).componentInstance;
-  });
-
   describe('Minimum budget', () => {
 
     it('Given a budget below 10000, When calculating the grant, Then returns 0', () => {
@@ -47,7 +28,7 @@ describe('Grant rules', () => {
       });
 
       //When
-      const result = component.grant(fundingRequest);
+      const result = calculateGrant(fundingRequest);
 
       //Then
       expect(result).toBe(0);
@@ -60,7 +41,7 @@ describe('Grant rules', () => {
       });
 
       //When
-      const result = component.grant(fundingRequest);
+      const result = calculateGrant(fundingRequest);
 
       //Then
       expect(result).toBe(6000);
@@ -77,7 +58,7 @@ describe('Grant rules', () => {
       });
 
       // When
-      const result = component.grant(fundingRequest);
+      const result = calculateGrant(fundingRequest);
 
       // Then
       expect(result).toBe(60000);
@@ -91,7 +72,7 @@ describe('Grant rules', () => {
       });
 
       //When
-      const result = component.grant(fundingRequest);
+      const result = calculateGrant(fundingRequest);
 
       //Then
       expect(result).toBe(7000);
@@ -105,7 +86,7 @@ describe('Grant rules', () => {
       });
 
       //When
-      const result = component.grant(fundingRequest);
+      const result = calculateGrant(fundingRequest);
 
       //Then
       expect(result).toBe(8000);
@@ -123,7 +104,7 @@ describe('Grant rules', () => {
       });
 
       //When
-      const result = component.grant(fundingRequest);
+      const result = calculateGrant(fundingRequest);
 
       //Then
       expect(result).toBe(250000);
@@ -137,7 +118,7 @@ describe('Grant rules', () => {
       });
 
       //When
-      const result = component.grant(fundingRequest);
+      const result = calculateGrant(fundingRequest);
 
       //Then
       expect(result).toBe(250000);
@@ -151,7 +132,7 @@ describe('Grant rules', () => {
       });
 
       //When
-      const result = component.grant(fundingRequest);
+      const result = calculateGrant(fundingRequest);
 
       //Then
       expect(result).toBe(250000);
@@ -165,7 +146,7 @@ describe('Grant rules', () => {
       });
 
       //When
-      const result = component.grant(fundingRequest);
+      const result = calculateGrant(fundingRequest);
 
       //Then
       expect(result).toBe(500000);
@@ -183,7 +164,7 @@ describe('Grant rules', () => {
       });
 
       //When
-      const result = component.grant(fundingRequest);
+      const result = calculateGrant(fundingRequest);
 
       //Then
       expect(result).toBe(60000);
@@ -199,7 +180,7 @@ describe('Grant rules', () => {
       });
 
       // When
-      const result = component.grant(fundingRequest);
+      const result = calculateGrant(fundingRequest);
 
       // Then
       expect(result).toBe(0);
@@ -215,7 +196,7 @@ describe('Grant rules', () => {
       });
 
       // When
-      const result = component.grant(fundingRequest);
+      const result = calculateGrant(fundingRequest);
 
       // Then
       expect(result).toBe(50000);
@@ -229,7 +210,7 @@ describe('Grant rules', () => {
       });
 
       // When
-      const result = component.grant(fundingRequest);
+      const result = calculateGrant(fundingRequest);
 
       // Then
       expect(result).toBe(0);
@@ -246,7 +227,7 @@ describe('Grant rules', () => {
       });
 
       // When
-      const result = component.grant(fundingRequest);
+      const result = calculateGrant(fundingRequest);
 
       // Then
       expect(result).toBe(6001);
@@ -259,7 +240,7 @@ describe('Grant rules', () => {
       });
 
       // When
-      const result = component.grant(fundingRequest);
+      const result = calculateGrant(fundingRequest);
 
       // Then
       expect(result).toBe(6001);
