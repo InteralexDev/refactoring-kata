@@ -5,7 +5,7 @@
 - [X] Refactor grant calculation while preserving behavior.
 - [X] Add and test CONSORTIUM rules (75%, €400k, ≥2 partners, no waiver).
 - [X] Modernize Angular where relevant.
-- [ ] Run all tests and verify unchanged visible behavior.
+- [X] Run all tests and verify unchanged visible behavior.
 
 ## Decisions & AI
 - Extracted grant calculation into a pure function to separate business logic from UI, simplify unit testing without TestBed, and improve maintainability.
