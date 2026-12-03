@@ -18,6 +18,16 @@ export function calculateGrant(r: FundingRequest): number {
       rate = rate - 10;
     }
   }
+  if (r.type == 'CONSORTIUM') {
+    if (!r.partnerCount) {
+      return 0;
+    }
+    if (r.partnerCount < 2) {
+      return 0;
+    }
+    rate = 75;
+    cap = 400000;
+  }
   if (new Date(r.submissionDate) > new Date(r.deadline)) {
     if (r.type == 'RESEARCH' && r.waiver == true) {
       rate = rate - 10;
