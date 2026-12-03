@@ -3,7 +3,7 @@
 ## Steps
 - [X] Characterize existing grant rules with tests.
 - [X] Refactor grant calculation while preserving behavior.
-- [ ] Add and test CONSORTIUM rules (75%, €400k, ≥2 partners, no waiver).
+- [X] Add and test CONSORTIUM rules (75%, €400k, ≥2 partners, no waiver).
 - [ ] Modernize Angular where relevant.
 - [ ] Run all tests and verify unchanged visible behavior.
 
