@@ -2,11 +2,11 @@
 
 ## Steps
 - [X] Characterize existing grant rules with tests.
-- [ ] Refactor grant calculation while preserving behavior.
+- [X] Refactor grant calculation while preserving behavior.
 - [ ] Add and test CONSORTIUM rules (75%, €400k, ≥2 partners, no waiver).
 - [ ] Modernize Angular where relevant.
 - [ ] Run all tests and verify unchanged visible behavior.
 
 ## Decisions & AI
-- Decisions: document actual improvements and trade-offs.
+- Extracted grant calculation into a pure function to separate business logic from UI, simplify unit testing without TestBed, and improve maintainability.
 - AI: GitHub Copilot was used to assist with code refactoring and test generation; AI suggestions reviewed.
